@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <!-- SEO Meta Tags -->
+  <title>Text to Image Converter – Free Online Tool | Create Custom Graphics</title>
+  <meta name="description" content="Convert text to image instantly with our free online tool. Choose quality, customize fonts and colors, and download high-resolution PNG. SEO-friendly and responsive.">
+  <meta name="keywords" content="text to image, image generator, text to picture, online tool, free image creator, convert text to image, PNG generator">
+  <meta name="author" content="Text to Image Studio">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.yourdomain.com/text-to-image">
+  
+  <!-- Open Graph / Social Media -->
+  <meta property="og:title" content="Text to Image Converter – Free Online Tool">
+  <meta property="og:description" content="Convert text to image instantly. Choose quality, customize fonts and colors, download high-resolution PNG.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.yourdomain.com/text-to-image">
+  <meta property="og:image" content="https://www.yourdomain.com/og-image.jpg">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Text to Image Converter – Free Online Tool">
+  <meta name="twitter:description" content="Convert text to image instantly. Choose quality, customize fonts and colors, download high-resolution PNG.">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <!-- Google AdSense – Replace ca-pub-XXXXXXXXXXXXXXXX with your AdSense Publisher ID -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f6f9fc 0%, #e9f1f8 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 1rem;
+    }
+
+    .tool-card {
+      max-width: 1100px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 20, 40, 0.3), 0 2px 10px 0 rgba(255, 255, 255, 0.5) inset;
+      padding: 2rem 2rem 2.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: all 0.2s ease;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0b2b3d;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.25rem;
+    }
+
+    h1 i {
+      font-size: 2rem;
+      color: #2d7a9b;
+      text-shadow: 0 4px 8px rgba(45, 122, 155, 0.2);
+    }
+
+    .subhead {
+      color: #3e5b6b;
+      margin-bottom: 2rem;
+      font-size: 1rem;
+      font-weight: 400;
+      border-left: 4px solid #2d7a9b;
+      padding-left: 1rem;
+      opacity: 0.9;
+    }
+
+    .studio-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    /* controls */
+    .controls {
+      flex: 1 1 300px;
+      min-width: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .input-group label {
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #1e4b61;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .input-group label i {
+      font-size: 1rem;
+      color: #2d7a9b;
+    }
+
+    textarea, select, input[type="color"] {
+      font-family: inherit;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 1.2rem;
+      padding: 0.9rem 1.2rem;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      box-shadow: 0 6px 12px rgba(0, 20, 30, 0.05);
+      outline: none;
+      color: #0d2f40;
+      width: 100%;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+      line-height: 1.5;
+    }
+
+    textarea:focus, select:focus, input[type="color"]:focus {
+      border-color: #2d7a9b;
+      background: white;
+      box-shadow: 0 8px 18px rgba(45, 122, 155, 0.15);
+    }
+
+    .row-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.2rem;
+    }
+
+    .row-options .input-group {
+      flex: 1 1 120px;
+    }
+
+    .color-picker-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 3rem;
+      padding: 0.3rem 0.3rem 0.3rem 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .color-picker-wrapper label {
+      margin-bottom: 0;
+      font-size: 0.9rem;
+      text-transform: none;
+      letter-spacing: normal;
+      white-space: nowrap;
+    }
+
+    input[type="color"] {
+      width: 48px;
+      height: 48px;
+      padding: 4px;
+      border-radius: 2rem;
+      cursor: pointer;
+      background: white;
+      border: 2px solid #cbdbe6;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      background: #1e4b61;
+      color: white;
+      padding: 1rem 1.8rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+      box-shadow: 0 8px 18px -6px rgba(30, 75, 97, 0.4);
+      flex: 1 1 auto;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn i {
+      font-size: 1.1rem;
+    }
+
+    .btn:hover {
+      background: #0f384b;
+      transform: scale(1.02);
+      box-shadow: 0 14px 24px -8px rgba(15, 56, 75, 0.5);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+      box-shadow: 0 4px 10px -2px rgba(15, 56, 75, 0.6);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.9);
+      color: #1e4b61;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+      border: 1px solid #bcd0dd;
+    }
+
+    .btn-secondary:hover {
+      background: white;
+      color: #0b2b3d;
+      box-shadow: 0 12px 20px rgba(45, 122, 155, 0.15);
+    }
+
+    /* preview area */
+    .preview-area {
+      flex: 1 1 300px;
+      min-width: 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .canvas-container {
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 2rem;
+      padding: 1rem;
+      box-shadow: 0 16px 28px -10px rgba(0, 20, 30, 0.2), inset 0 2px 6px white;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    canvas {
+      width: 100%;
+      height: auto;
+      border-radius: 1.2rem;
+      box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.2);
+      background: #f0f5fa;
+      display: block;
+      border: 2px solid white;
+      transition: all 0.2s;
+      max-height: 400px;
+      object-fit: contain;
+    }
+
+    .canvas-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #3e5b6b;
+      padding: 0.5rem 0.5rem 0;
+      letter-spacing: 0.3px;
+    }
+
+    .canvas-info i {
+      color: #2d7a9b;
+      margin-right: 4px;
+    }
+
+    /* Ad Containers */
+    .ad-container {
+      background: rgba(255, 255, 255, 0.5);
+      border: 2px dashed #bcd0dd;
+      border-radius: 1.5rem;
+      padding: 1rem;
+      margin: 1.5rem 0;
+      text-align: center;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ad-container ins {
+      display: block;
+      width: 100%;
+    }
+
+    .ad-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #7b9aad;
+      margin-bottom: 0.5rem;
+    }
+
+    /* responsive adjustments */
+    @media (max-width: 750px) {
+      .tool-card {
+        padding: 1.5rem 1.2rem;
+        border-radius: 2rem;
+      }
+
+      h1 {
+        font-size: 1.7rem;
+      }
+
+      .studio-panel {
+        flex-direction: column;
+        gap: 1.8rem;
+      }
+
+      .controls {
+        min-width: 0;
+      }
+
+      .btn {
+        padding: 0.9rem 1.2rem;
+        font-size: 0.95rem;
+      }
+
+      .color-picker-wrapper {
+        padding-left: 0.8rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 0.8rem;
+      }
+
+      .tool-card {
+        padding: 1.2rem 1rem;
+      }
+
+      h1 {
+        font-size: 1.4rem;
+      }
+
+      .subhead {
+        font-size: 0.85rem;
+        padding-left: 0.7rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .row-options {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .ad-container {
+        min-height: 80px;
+        padding: 0.5rem;
+      }
+    }
+
+    /* fallback */
+    .note {
+      text-align: right;
+      font-size: 0.7rem;
+      color: #7b9aad;
+      margin-top: 0.6rem;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="tool-card">
+    <h1>
+      <i class="fas fa-arrow-right"></i>
+      text<span style="font-weight: 300;">·</span>image
+      <span style="font-size: 1.2rem; margin-left: auto; opacity: 0.7;">✨</span>
+    </h1>
+    <div class="subhead">
+      <i class="fas fa-wand-magic-sparkles" style="margin-right: 8px;"></i>
+      Turn your words into a downloadable image — instantly.
+    </div>
+
+    <!-- Ad Space – Top Banner (Replace with your AdSense code) -->
+    <div class="ad-container">
+      <div>
+        <div class="ad-label">Advertisement</div>
+        <!--
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="1234567890"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        -->
+        <p style="color: #7b9aad; font-size: 0.85rem;">Your AdSense ad unit goes here</p>
+      </div>
+    </div>
+
+    <div class="studio-panel">
+      <!-- LEFT: controls -->
+      <div class="controls">
+        <div class="input-group">
+          <label for="textInput"><i class="fas fa-pen-fancy"></i> Your text</label>
+          <textarea id="textInput" placeholder="Type something beautiful…" maxlength="300">Hello, world! ✨</textarea>
+        </div>
+
+        <div class="row-options">
+          <div class="input-group" style="flex:2;">
+            <label for="bgColor"><i class="fas fa-fill-drip"></i> Background</label>
+            <div class="color-picker-wrapper">
+              <label for="bgColorPicker" style="font-size:0.8rem; opacity:0.8;">pick</label>
+              <input type="color" id="bgColorPicker" value="#e9f1f8">
+            </div>
+          </div>
+          <div class="input-group" style="flex:2;">
+            <label for="textColor"><i class="fas fa-font"></i> Text color</label>
+            <div class="color-picker-wrapper">
+              <label for="textColorPicker" style="font-size:0.8rem; opacity:0.8;">pick</label>
+              <input type="color" id="textColorPicker" value="#1e4b61">
+            </div>
+          </div>
+        </div>
+
+        <div class="row-options">
+          <div class="input-group">
+            <label for="fontSize"><i class="fas fa-text-height"></i> Font size</label>
+            <select id="fontSize">
+              <option value="24">Small (24px)</option>
+              <option value="36" selected>Medium (36px)</option>
+              <option value="48">Large (48px)</option>
+              <option value="64">Extra large (64px)</option>
+              <option value="80">Huge (80px)</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="fontFamily"><i class="fas fa-font"></i> Font</label>
+            <select id="fontFamily">
+              <option value="Inter, sans-serif" selected>Inter / Sans</option>
+              <option value="Georgia, serif">Georgia / Serif</option>
+              <option value="'Courier New', monospace">Courier / Mono</option>
+              <option value="'Times New Roman', serif">Times</option>
+              <option value="'Arial', sans-serif">Arial</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Quality Selection -->
+        <div class="input-group">
+          <label for="qualitySelect"><i class="fas fa-cog"></i> Image Quality</label>
+          <select id="qualitySelect">
+            <option value="1" selected>Standard (600×400)</option>
+            <option value="2">High (1200×800)</option>
+            <option value="3">Ultra (1800×1200)</option>
+          </select>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn" id="generateBtn"><i class="fas fa-image"></i> Generate</button>
+          <button class="btn btn-secondary" id="downloadBtn"><i class="fas fa-download"></i> Download</button>
+        </div>
+        <div class="note">
+          <i class="fas fa-rotate-right"></i> live update
+        </div>
+      </div>
+
+      <!-- RIGHT: preview canvas -->
+      <div class="preview-area">
+        <div class="canvas-container">
+          <canvas id="imageCanvas" width="600" height="400"></canvas>
+        </div>
+        <div class="canvas-info">
+          <span><i class="fas fa-expand"></i> <span id="canvasDimensions">600 × 400 px</span></span>
+          <span><i class="fas fa-text-width"></i> <span id="charCount">14</span> chars</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ad Space – Bottom Banner (Replace with your AdSense code) -->
+    <div class="ad-container">
+      <div>
+        <div class="ad-label">Advertisement</div>
+        <!--
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="0987654321"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        -->
+        <p style="color: #7b9aad; font-size: 0.85rem;">Your AdSense ad unit goes here</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // DOM elements
+      const canvas = document.getElementById('imageCanvas');
+      const ctx = canvas.getContext('2d');
+      const textInput = document.getElementById('textInput');
+      const bgColorPicker = document.getElementById('bgColorPicker');
+      const textColorPicker = document.getElementById('textColorPicker');
+      const fontSizeSelect = document.getElementById('fontSize');
+      const fontFamilySelect = document.getElementById('fontFamily');
+      const qualitySelect = document.getElementById('qualitySelect');
+      const generateBtn = document.getElementById('generateBtn');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const charCountSpan = document.getElementById('charCount');
+      const canvasDimensionsSpan = document.getElementById('canvasDimensions');
+
+      // Base dimensions (for standard quality)
+      const BASE_WIDTH = 600;
+      const BASE_HEIGHT = 400;
+
+      // Current dimensions
+      let currentWidth = BASE_WIDTH;
+      let currentHeight = BASE_HEIGHT;
+
+      // --- helper: update char count
+      function updateCharCount() {
+        const len = textInput.value.length;
+        charCountSpan.textContent = len;
+      }
+
+      // --- update canvas dimensions based on quality
+      function updateCanvasDimensions() {
+        const quality = parseInt(qualitySelect.value, 10);
+        currentWidth = BASE_WIDTH * quality;
+        currentHeight = BASE_HEIGHT * quality;
+        canvas.width = currentWidth;
+        canvas.height = currentHeight;
+        canvasDimensionsSpan.textContent = `${currentWidth} × ${currentHeight} px`;
+      }
+
+      // --- core: draw image based on current inputs
+      function drawImage() {
+        // ensure canvas dimensions match quality
+        const quality = parseInt(qualitySelect.value, 10);
+        const targetWidth = BASE_WIDTH * quality;
+        const targetHeight = BASE_HEIGHT * quality;
+        if (canvas.width !== targetWidth || canvas.height !== targetHeight) {
+          canvas.width = targetWidth;
+          canvas.height = targetHeight;
+          currentWidth = targetWidth;
+          currentHeight = targetHeight;
+          canvasDimensionsSpan.textContent = `${currentWidth} × ${currentHeight} px`;
+        }
+
+        // background
+        const bgColor = bgColorPicker.value;
+        ctx.fillStyle = bgColor;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // text settings - scale font size proportionally with quality
+        const qualityMultiplier = quality; // 1 = standard, 2 = high, 3 = ultra
+        const text = textInput.value.trim() || ' ';
+        const textColor = textColorPicker.value;
+        const baseFontSize = parseInt(fontSizeSelect.value, 10);
+        const fontSize = baseFontSize * qualityMultiplier;
+        const fontFamily = fontFamilySelect.value;
+
+        // set font
+        ctx.font = `600 ${fontSize}px ${fontFamily}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = textColor;
+
+        // subtle shadow for readability
+        ctx.shadowColor = 'rgba(0,0,0,0.08)';
+        ctx.shadowBlur = 6 * qualityMultiplier;
+        ctx.shadowOffsetX = 2 * qualityMultiplier;
+        ctx.shadowOffsetY = 2 * qualityMultiplier;
+
+        // handle multiline text
+        const lines = text.split('\n');
+        const lineHeight = fontSize * 1.2;
+        const totalTextHeight = (lines.length - 1) * lineHeight;
+        const startY = (canvas.height - totalTextHeight) / 2;
+
+        // draw each line
+        lines.forEach((line, index) => {
+          const y = startY + index * lineHeight;
+          if (line.trim() !== '' || lines.length === 1) {
+            ctx.fillText(line, canvas.width / 2, y);
+          }
+        });
+
+        // reset shadow
+        ctx.shadowColor = 'transparent';
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
+
+        // update char count
+        updateCharCount();
+      }
+
+      // --- debounce for smoother updates
+      let timeoutId = null;
+      function scheduleDraw() {
+        if (timeoutId) clearTimeout(timeoutId);
+        timeoutId = setTimeout(() => {
+          drawImage();
+          timeoutId = null;
+        }, 40);
+      }
+
+      // --- event listeners for live update
+      textInput.addEventListener('input', () => {
+        updateCharCount();
+        scheduleDraw();
+      });
+
+      bgColorPicker.addEventListener('input', scheduleDraw);
+      textColorPicker.addEventListener('input', scheduleDraw);
+      fontSizeSelect.addEventListener('change', scheduleDraw);
+      fontFamilySelect.addEventListener('change', scheduleDraw);
+      qualitySelect.addEventListener('change', () => {
+        updateCanvasDimensions();
+        scheduleDraw();
+      });
+
+      // --- force generate
+      generateBtn.addEventListener('click', () => {
+        drawImage();
+      });
+
+      // --- download as PNG (optimized for quality)
+      downloadBtn.addEventListener('click', () => {
+        // make sure canvas is up-to-date
+        drawImage();
+
+        // Create a temporary link and trigger download
+        const link = document.createElement('a');
+        const quality = parseInt(qualitySelect.value, 10);
+        const qualityLabel = quality === 1 ? 'standard' : quality === 2 ? 'high' : 'ultra';
+        link.download = `text-image-${qualityLabel}-${Date.now()}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+
+      // --- initialize
+      bgColorPicker.value = '#e9f1f8';
+      textColorPicker.value = '#1e4b61';
+
+      // Initial draw and dimension setup
+      updateCanvasDimensions();
+      drawImage();
+      updateCharCount();
+
+      // Performance optimization: Preload fonts (optional)
+      // This helps ensure fonts are ready before rendering
+      if (document.fonts) {
+        Promise.all([
+          document.fonts.load('600 36px Inter'),
+          document.fonts.load('600 36px Georgia'),
+          document.fonts.load('600 36px "Courier New"'),
+          document.fonts.load('600 36px "Times New Roman"'),
+          document.fonts.load('600 36px Arial')
+        ]).then(() => {
+          drawImage(); // redraw with loaded fonts
+        }).catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>
